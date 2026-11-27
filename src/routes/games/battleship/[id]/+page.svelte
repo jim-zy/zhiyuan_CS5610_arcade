@@ -14,7 +14,7 @@
     const statusText = $derived.by(() => {
         if (game.status === 'waiting') return 'Waiting for opponent...';
         if (game.status === 'active') {
-            return game.turn ? 'Your turn' : `${opponent.username}'s turn`;
+            return game.turn ? 'Your turn' : `${opponent?.username}'s turn`;
         }
         if (!me) return `${game.winner} won!`; // includes any vistor
         return game.winner === me.username ? 'You won!' : 'You lost!';

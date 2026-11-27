@@ -6,8 +6,13 @@
 	import '#lib/styles/layout.css';
 	import SiteHeader from '#lib/components/layout/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/layout/SiteFooter.svelte';
+	import { onMount } from 'svelte';
 
-	let { children }: LayoutProps = $props();
+	let { children, data }: LayoutProps = $props();
+
+	onMount(() => {
+		fetch(data.realtimeUrl + '/health', { mode: 'no-cors' }).catch(() => {});
+	});
 </script>
 
 <svelte:head>
