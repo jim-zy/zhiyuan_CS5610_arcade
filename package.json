@@ -27,6 +27,6 @@
 		"#lib/*": "./src/lib/*"
 	},
 	"dependencies": {
-		"@peacestay/arcade-core": "^0.3.0"
+		"@peacestay/arcade-core": "^0.6.0"
 	}
 }
