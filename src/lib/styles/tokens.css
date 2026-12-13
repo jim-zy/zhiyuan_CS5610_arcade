@@ -45,6 +45,14 @@
     --color-on-miss: var(--gray-900);
     --color-on-sunk: var(--gray-100);
 
+    /* liar's dice */
+    --die-size: 2.5rem;
+    --color-die: var(--gray-100);
+    --color-pip: var(--gray-900); /* dark dots on the die */
+    --color-die-edge: var(--gray-500);
+    --color-turn: var(--cyan-400);
+
+
     /* tile colors */
     --tile-2:    oklch(42% 0.068 var(--ramp-hue));    /* light text 7.46:1 */
     --tile-4:    oklch(47% 0.076 var(--ramp-hue));    /* light text 5.99:1 */

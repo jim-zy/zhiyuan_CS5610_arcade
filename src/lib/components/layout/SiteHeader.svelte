@@ -10,7 +10,8 @@
         { href: '/games/2048', label: '2048' },
         { href: '/about', label: 'About' },
         { href: '/contact', label: 'Contact' },
-        { href: '/games/battleship', label: 'Battleship' }
+        { href: '/games/battleship', label: 'Battleship' },
+        { href: '/games/liars-dice', label: 'Liar\'s Dice' }
     ] as const;
 </script>
 

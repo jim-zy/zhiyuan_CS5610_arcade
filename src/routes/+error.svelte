@@ -16,6 +16,10 @@
     <p>Sorry, the page could not be found.</p>
 {/if}
 
+{#if page.status === 409}
+    <p>Sorry, you're not allowed to enter.</p>
+{/if}
+
 {#if page.status === 500}
     <p>Sorry, there was an internal server error.</p>
 {/if}

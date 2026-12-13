@@ -108,9 +108,14 @@ footer {
     transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
     background-color: var(--color-border);
     border-color: var(--color-accent);
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 
 /* Form */
@@ -126,6 +131,7 @@ footer {
 }
 
 .form input,
+.form select,
 .form textarea {
     width: 100%;
     min-height: var(--tap-min);
