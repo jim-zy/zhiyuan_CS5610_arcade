@@ -2,8 +2,8 @@ import type { Actions, PageServerLoad } from './$types';
 import { API_URL } from '#lib/server/api.js';
 import { redirect, fail, error } from '@sveltejs/kit';
 
-export const load: PageServerLoad = async ({ locals, fetch }) => {
-    if (!locals.user) redirect(303, '/login');
+export const load: PageServerLoad = async ({ locals, fetch, url }) => {
+    if (!locals.user) redirect(303, '/login?redirect=' + encodeURIComponent(url.pathname));
 
     const res = await fetch(API_URL + '/api/games');
 

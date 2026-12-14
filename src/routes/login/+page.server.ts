@@ -3,7 +3,7 @@ import { API_URL } from '#lib/server/api.js';
 import type { Actions } from './$types';
 
 export const actions: Actions = {
-  default: async function ({ request, fetch, cookies }) {
+  default: async function ({ request, fetch, cookies, url }) {
     const form = await request.formData();
     const res = await fetch(API_URL + '/api/auth/login', {
         method: 'POST',
@@ -19,7 +19,8 @@ export const actions: Actions = {
     cookies.set('sid', sessionId, {
         path: '/', httpOnly: true, secure: true, sameSite: 'lax', maxAge: 604800
     });
-
-    redirect(303, '/games/battleship');
+    const target = url.searchParams.get('redirect');
+    const safe = target !== null && target.startsWith('/') && !target.startsWith('//');
+    redirect(303, safe ? target : '/');
   }
 };

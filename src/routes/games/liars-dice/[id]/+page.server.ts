@@ -9,8 +9,8 @@ interface RoomView {
     winner: { userId: string; username: string } | null;
 }
 
-export const load: PageServerLoad = async ({ locals, params, fetch }) => {
-    if (!locals.user)  redirect(303, '/login');
+export const load: PageServerLoad = async ({ locals, params, fetch, url }) => {
+    if (!locals.user)  redirect(303, '/login?redirect=' + encodeURIComponent(url.pathname));
 
     const res = await fetch(API_URL + '/api/rooms/' + params.id);
     const body = await res.json();
